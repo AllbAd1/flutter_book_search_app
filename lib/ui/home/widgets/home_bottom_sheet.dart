@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_book_search_app/data/model/book.dart';
 import 'package:flutter_book_search_app/ui/home/detail/detail_page.dart';
 
 class HomeBottomSheet extends StatelessWidget {
-  const HomeBottomSheet({super.key});
+
+HomeBottomSheet(this.book);
+Book book;
+
+
+ 
 
   @override
   Widget build(BuildContext context) {
@@ -12,22 +18,26 @@ class HomeBottomSheet extends StatelessWidget {
       padding: EdgeInsets.only(top: 20, left: 20, right: 20, bottom: 20),
       child: Row(
         children: [
-          Image.network('https://picsum.photos/200/300', fit: BoxFit.cover),
+          Image.network(book.image, fit: BoxFit.cover),
           SizedBox(width: 20),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '해리포터와 마법사의 돌',
+                  book.title,
+                  maxLines: 2,
+                  
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
                 Text(
-                  'J.K 롤링',
+                  book.author,
+                  maxLines: 2,
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                 ),
                 Text(
-                  '새로운 분위기',
+                  book.description,
+                  maxLines: 3,
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                 ),
                 Spacer(),
@@ -37,7 +47,7 @@ class HomeBottomSheet extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (context) {
-                          return DetailPage();
+                          return DetailPage(book);
                         },
                       ),
                     );
